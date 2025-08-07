@@ -1,7 +1,7 @@
 #ifndef KERNEL_H
 #define KERNEL_H
 
-typedef struct vga_buff_elem {
+typedef struct vga_entry {
     char code;
     char attr;
 } vga_buff_elem_t;
@@ -10,6 +10,5 @@ typedef struct vga_buff_elem {
 
 void kclear();
 void kprint(const char *);
-void process_key(unsigned char);
 
 #endif

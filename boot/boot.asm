@@ -5,7 +5,9 @@ CODE_OFFSET equ 0x8
 DATA_OFFSET equ 0x10
 
 KERNEL_LOAD_SEG equ 0x1000
-KERNEL_START_ADDR equ 0x100000
+KERNEL_START_ADDR equ 0x10000
+
+global start
 
 start:
 	cli ;Clear interrupts
@@ -16,17 +18,17 @@ start:
 	mov sp, 0x7C00
 	sti ;Enable interrupts
 
-;Load kernel
-mov bx, KERNEL_LOAD_SEG
-mov dh, 0x00
-mov dl, 0x80
-mov cl, 0x02
-mov ch, 0x00
-mov ah, 0x02
-mov al, 0x8
-int 0x13
+	;Load kernel
+	mov bx, KERNEL_LOAD_SEG
+	mov dh, 0x00
+	mov dl, 0x80
+	mov cl, 0x02
+	mov ch, 0x00
+	mov ah, 0x02
+	mov al, 0x8
+	int 0x13
 
-jc disk_read_error
+	jc disk_read_error
 
 load_protected_mode:
 	cli

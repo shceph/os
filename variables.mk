@@ -13,4 +13,5 @@ ASM_FLAGS = -f elf32
 CFLAGS = -target i386-pc-none-elf -ffreestanding -m32 -nostdlib \
          -fno-stack-protector -fno-pic -Wall -Wextra -I../include \
 		 -I../include/lib
-LDFLAGS = -m elf_i386 -nostdlib -Ttext=0x1000 --oformat binary
+# LDFLAGS = -m elf_i386 -nostdlib -Ttext=0x1000 --oformat binary
+LDFLAGS = -m elf_i386 -nostdlib -T ../linker.ld --oformat binary

@@ -91,6 +91,6 @@ typedef struct vga_entry {
 
 #define VGA_TEXT_BUFFER ((vga_entry_t volatile *)0xB8000)
 
-char dkb_key_code_to_ascii(char code);
-char dkb_get_last_key_code();
-char dkb_last_key_code_to_ascii();
+char dkb_scan_code_to_ascii(char code);
+char dkb_get_last_scan_code();
+char dkb_last_scan_code_to_ascii();

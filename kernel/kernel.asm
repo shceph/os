@@ -11,18 +11,13 @@ idt_descriptor:
 section .text
 global _start
 
-extern kmain
-extern process_key
-
 _start:
 	call setup_idt
 	sti
-	mov dword [0xB8000], 0x2F4B2F4F
+	; extern init_paging
+	; call init_paging
+	extern kmain
 	call kmain
-
-hlt_loop:
-	hlt
-	jmp hlt_loop
 
 setup_idt:
     ; Initialize PIC (ICW1)
@@ -90,8 +85,6 @@ irq0_handler:
 
 keyboard_handler:
 	pushad
-	; in al, 0x60
-	; call process_key
     in al, 0x60          ; Read scancode
 
     ; mov edi, 0xB8000     ; VGA buffer address

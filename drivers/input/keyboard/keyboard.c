@@ -1,6 +1,6 @@
 #include <drivers/input/keyboard/keyboard.h>
 
-char dkb_key_code_to_ascii(char code) {
+char dkb_scan_code_to_ascii(char code) {
     switch (code) {
     case KEY_1_PRESSED:
         return '1';
@@ -176,16 +176,16 @@ char dkb_key_code_to_ascii(char code) {
     };
 }
 
-char last_key_code = 0;
+char last_scan_code = 0;
 
-void dkb_handle_interrupt(char code) {
-    last_key_code = code;
-    VGA_TEXT_BUFFER[0].code = dkb_key_code_to_ascii(code);
+void dkb_handle_interrupt(char scan_code) {
+    last_scan_code = scan_code;
+    VGA_TEXT_BUFFER[0].code = dkb_scan_code_to_ascii(scan_code);
     VGA_TEXT_BUFFER[0].attr = 0x07;
 }
 
-char dkb_get_last_key_code() { return last_key_code; }
+char dkb_get_last_scan_code() { return last_scan_code; }
 
-char dkb_last_key_code_to_ascii() {
-    return dkb_key_code_to_ascii(last_key_code);
+char dkb_last_scan_code_to_ascii() {
+    return dkb_scan_code_to_ascii(last_scan_code);
 }

@@ -14,7 +14,13 @@ void kprint(const char *str) {
     }
 }
 
+static inline void halt() { asm("hlt"); }
+
 void kmain() {
     kclear();
     kprint("a msg from kprint()");
+
+    while (1) {
+        halt();
+    }
 }
